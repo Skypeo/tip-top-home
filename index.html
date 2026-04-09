@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tip Top Home — Couvreur-Zingueur à Metz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==============================================================
+   TIP TOP HOME — DIMENSIONAL LAYERING
+   Concept: couche sur couche. Tout chevauche, rien n'est aligné
+   comme un toit: ardoise, zinc, tuile, faîtage — des strates.
+   ============================================================== */
+:root {
+  --orange: #CA3E00;
+  --orange-hot: #e04a0c;
+  --orange-10: rgba(202,62,0,0.10);
+  --orange-20: rgba(202,62,0,0.20);
+  --peach: #F29F5C;
+  --blue: #8BCDD8;
+  --dark: #1A1A1A;
+  --dark2: #2C2C2C;
+  --grey: #666;
+  --grey-light: #D5D0C8;
+  --cream: #F5F1EC;
+  --cream2: #EDE8E0;
+  --white: #fff;
+  --e1: 0 1px 4px rgba(0,0,0,.06);
+  --e2: 0 6px 16px rgba(0,0,0,.08);
+  --e3: 0 14px 36px rgba(0,0,0,.11);
+  --e4: 0 28px 64px rgba(0,0,0,.15);
+  --r-s: 8px;
+  --r-m: 16px;
+  --r-l: 24px;
+  --r-xl: 36px;
+  --r-pill: 100px;
+  --fh: 'Outfit', sans-serif;
+  --fb: 'Work Sans', sans-serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--dark);background:var(--cream);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;object-fit:cover}
+a{text-decoration:none;color:inherit}
+
+/* ==============================================================
+   TEXTURE ZINC GLOBALE
+   ============================================================== */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  opacity:.02;
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23z)' opacity='.5'/%3E%3C/svg%3E");
+}
+body>*{position:relative;z-index:1}
+
+/* ==============================================================
+   NAV — Barre normale desktop, hamburger mobile
+   ============================================================== */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(245,241,236,.9);
+  backdrop-filter:saturate(1.2);
+  border-bottom:1px solid rgba(0,0,0,.04);
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:var(--e2)}
+.nav-inner{
+  max-width:1320px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem clamp(1.2rem,4vw,3rem);
+}
+.nav-logo img{height:60px;border-radius:0;width:auto}
+.nav-links{display:flex;align-items:center;gap:1.8rem}
+.nav-links a{
+  font-family:var(--fh);font-size:.82rem;font-weight:600;
+  color:var(--grey);transition:color .2s;
+}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{
+  font-family:var(--fh);font-size:.82rem;font-weight:700;
+  background:var(--orange);color:var(--white)!important;
+  padding:.5rem 1.3rem;border-radius:var(--r-pill);
+  box-shadow:var(--e1);transition:background .3s,transform .3s,box-shadow .3s;
+}
+.nav-cta:hover{background:var(--orange-hot);transform:translateY(-2px);box-shadow:var(--e2)}
+.ham{
+  display:none;width:42px;height:42px;background:var(--white);
+  border:1px solid var(--grey-light);border-radius:var(--r-s);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;cursor:pointer;z-index:101;
+}
+.ham span{width:20px;height:2px;background:var(--dark);border-radius:2px;transition:all .3s}
+.ham.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.ham.active span:nth-child(2){opacity:0}
+.ham.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{
+  position:fixed;inset:0;z-index:99;
+  background:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  transform:translateX(100%);transition:transform .45s cubic-bezier(.4,0,.2,1);
+}
+.mob-menu.open{transform:translateX(0)}
+.mob-menu a{
+  font-family:var(--fh);font-size:1.8rem;font-weight:800;color:var(--dark);
+  transition:color .2s;
+}
+.mob-menu a:hover{color:var(--orange)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .ham{display:flex}
+}
+
+/* ==============================================================
+   HERO — Image plein écran + panel de texte en overlap (élev. 4)
+   + cards flottantes à différentes profondeurs
+   ============================================================== */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:flex-end;
+  padding:0 clamp(1.2rem,4vw,3rem) clamp(3rem,6vw,5rem);
+  overflow:hidden;
+}
+/* Image fond plein écran */
+.hero-bg{
+  position:absolute;inset:0;
+}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(26,26,26,.85) 0%,
+    rgba(26,26,26,.5) 35%,
+    rgba(26,26,26,.15) 60%,
+    transparent 100%
+  );
+}
+
+/* Texte géant posé en bas (au-dessus de l'image) */
+.hero-content{
+  position:relative;z-index:3;
+  max-width:1320px;margin:0 auto;width:100%;
+  padding-top:140px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--fh);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;
+  color:var(--orange);
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.15);
+  padding:.4rem 1rem;border-radius:var(--r-pill);
+  margin-bottom:1.5rem;
+}
+.hero-tag::before{
+  content:'';width:7px;height:7px;background:var(--orange);border-radius:50%;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.6)}}
+
+.hero h1{
+  font-family:var(--fh);
+  font-size:clamp(2.6rem,6.5vw,5.5rem);
+  font-weight:900;line-height:1;
+  letter-spacing:-.03em;
+  color:var(--white);
+  margin-bottom:1.2rem;
+  max-width:800px;
+}
+.hero h1 em{
+  font-style:italic;font-weight:600;
+  color:var(--peach);
+  text-decoration:underline;
+  text-decoration-color:var(--orange);
+  text-underline-offset:6px;
+  text-decoration-thickness:4px;
+}
+.hero-desc{
+  font-size:1.05rem;color:rgba(255,255,255,.7);
+  max-width:520px;margin-bottom:2rem;line-height:1.8;
+}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:0}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--fh);font-weight:700;font-size:.9rem;
+  background:var(--orange);color:var(--white);
+  padding:.85rem 2rem;border-radius:var(--r-pill);border:none;cursor:pointer;
+  box-shadow:var(--e2);transition:transform .3s,box-shadow .3s;
+}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:var(--e3)}
+.btn-ghost2{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--fh);font-weight:600;font-size:.9rem;
+  background:rgba(255,255,255,.1);color:var(--white);
+  padding:.85rem 2rem;border-radius:var(--r-pill);
+  border:1px solid rgba(255,255,255,.25);cursor:pointer;
+  backdrop-filter:blur(8px);
+  transition:transform .3s,background .3s,border-color .3s;
+}
+.btn-ghost2:hover{transform:translateY(-3px);background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+
+/* ---- Cards flottantes dans le hero (à diff. élévations) ---- */
+.hero-float{position:absolute;z-index:4}
+
+.hf-guarantee{
+  bottom:clamp(3rem,8vw,6rem);right:clamp(1.5rem,5vw,4rem);
+  background:var(--white);border-radius:var(--r-l);
+  padding:1rem 1.3rem;display:flex;align-items:center;gap:.7rem;
+  box-shadow:var(--e4);
+  animation:floatA 5s ease-in-out infinite;
+}
+.hf-guarantee .ico{
+  width:44px;height:44px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--orange),var(--peach));
+  border-radius:var(--r-m);display:flex;align-items:center;justify-content:center;
+}
+.hf-guarantee .ico svg{width:22px;height:22px;fill:var(--white)}
+.hf-guarantee .txt{font-family:var(--fh);font-size:.82rem;font-weight:700;color:var(--dark);line-height:1.3}
+.hf-guarantee .txt small{display:block;font-weight:400;font-size:.7rem;color:var(--grey)}
+
+.hf-stat{
+  top:clamp(120px,20vh,200px);right:clamp(1.2rem,4vw,3rem);
+  background:var(--dark);color:var(--white);
+  border-radius:var(--r-l);padding:1rem 1.4rem;text-align:center;
+  box-shadow:var(--e3);
+  animation:floatA 6s ease-in-out infinite 1.5s;
+}
+.hf-stat .sn{font-family:var(--fh);font-size:1.8rem;font-weight:900;color:var(--peach)}
+.hf-stat .sl{font-family:var(--fh);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Sticker rotatif */
+.hero-sticker{
+  position:absolute;z-index:5;
+  top:clamp(100px,15vh,160px);left:clamp(1.2rem,3vw,2.5rem);
+  width:100px;height:100px;
+  background:var(--orange);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:var(--e3);
+  animation:wobble 5s ease-in-out infinite;
+}
+@keyframes wobble{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.hero-sticker .s1,.hero-sticker .s3{font-family:var(--fh);font-size:.55rem;font-weight:600;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:.08em}
+.hero-sticker .s2{font-family:var(--fh);font-size:2rem;font-weight:900;color:var(--white);line-height:1}
+
+/* ==============================================================
+   SERVICES — Liste interactive : hover = image qui apparaît
+   Pas de cards. Une liste typographique avec image reveal.
+   ============================================================== */
+.services{
+  padding:clamp(5rem,10vw,8rem) clamp(1.2rem,4vw,3rem);
+  background:var(--white);
+}
+.services-inner{
+  max-width:1320px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;align-items:start;
+  position:relative;
+}
+.services-list{position:relative;z-index:2;padding-right:3rem}
+.services-list .stag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--fh);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--orange);
+  margin-bottom:1.5rem;
+}
+.services-list .stag::before{content:'';width:8px;height:8px;background:var(--orange);border-radius:50%}
+.services-list h2{
+  font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;line-height:1.1;color:var(--dark);margin-bottom:2.5rem;
+}
+.services-list h2 em{font-style:italic;color:var(--orange);font-weight:700}
+
+/* Chaque service = une bande hover interactive */
+.srv-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.3rem 0;
+  border-bottom:1px solid var(--grey-light);
+  cursor:pointer;
+  transition:padding-left .4s,border-color .3s;
+}
+.srv-item:first-of-type{border-top:1px solid var(--grey-light)}
+.srv-item:hover{padding-left:1rem;border-color:var(--orange)}
+.srv-item h3{
+  font-family:var(--fh);font-size:clamp(1.1rem,2vw,1.5rem);font-weight:700;
+  color:var(--dark);transition:color .3s;
+}
+.srv-item:hover h3{color:var(--orange)}
+.srv-item .srv-sub{
+  font-size:.85rem;color:var(--grey);margin-top:.2rem;
+  max-width:360px;
+}
+.srv-arrow{
+  width:40px;height:40px;
+  background:var(--cream);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  transition:background .3s,transform .3s,box-shadow .3s;
+}
+.srv-item:hover .srv-arrow{
+  background:var(--orange);
+  transform:rotate(-45deg);
+  box-shadow:var(--e2);
+}
+.srv-arrow svg{width:18px;height:18px;fill:var(--dark);transition:fill .3s}
+.srv-item:hover .srv-arrow svg{fill:var(--white)}
+
+/* Image reveal côté droit */
+.services-visual{
+  position:sticky;top:120px;
+  height:480px;
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  box-shadow:var(--e4);
+}
+.srv-img{
+  position:absolute;inset:0;
+  opacity:0;transition:opacity .6s;
+}
+.srv-img.active{opacity:1}
+.srv-img img{width:100%;height:100%;border-radius:var(--r-xl)}
+
+/* Label dans l'image */
+.srv-img-label{
+  position:absolute;bottom:1.2rem;left:1.2rem;
+  background:var(--white);
+  border-radius:var(--r-pill);
+  padding:.4rem 1rem;
+  font-family:var(--fh);font-size:.72rem;font-weight:700;
+  color:var(--orange);text-transform:uppercase;letter-spacing:.06em;
+  box-shadow:var(--e2);
+}
+
+/* ==============================================================
+   MARQUEE
+   ============================================================== */
+.marquee{background:var(--dark);padding:.85rem 0;overflow:hidden}
+.marquee-track{display:flex;gap:2.5rem;white-space:nowrap;animation:mq 20s linear infinite}
+.marquee-track span{font-family:var(--fh);font-size:.95rem;font-weight:300;color:rgba(255,255,255,.55);font-style:italic}
+.marquee-track .md{color:var(--orange);font-style:normal;font-weight:800}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ==============================================================
+   À PROPOS — Grands chiffres en fond + texte par-dessus
+   ============================================================== */
+.about{
+  padding:clamp(5rem,10vw,8rem) clamp(1.2rem,4vw,3rem);
+  background:var(--cream);
+  position:relative;overflow:hidden;
+}
+.about-inner{max-width:1320px;margin:0 auto;position:relative}
+
+/* Énorme chiffre décoratif derrière le texte */
+.about-big-num{
+  position:absolute;
+  top:-40px;right:-20px;
+  font-family:var(--fh);font-size:clamp(10rem,25vw,22rem);
+  font-weight:900;color:var(--orange);
+  opacity:.06;line-height:1;pointer-events:none;
+  z-index:0;
+}
+
+.about-layout{
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:clamp(2rem,5vw,5rem);
+  align-items:center;
+  position:relative;z-index:1;
+}
+.about-text .stag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--fh);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--orange);
+  margin-bottom:1rem;
+}
+.about-text .stag::before{content:'';width:8px;height:8px;background:var(--orange);border-radius:50%}
+.about-text h2{
+  font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;line-height:1.1;color:var(--dark);margin-bottom:1.2rem;
+}
+.about-text h2 em{font-style:italic;color:var(--orange);font-weight:700}
+.about-text p{font-size:.95rem;color:var(--grey);line-height:1.8;margin-bottom:.8rem}
+.about-text p strong{color:var(--dark);font-weight:600}
+
+/* Compteurs — bande horizontale qui overlap image + texte */
+.counters{
+  display:flex;gap:.6rem;margin-top:2rem;flex-wrap:wrap;
+}
+.ctr{
+  flex:1;min-width:110px;
+  background:var(--white);
+  border-radius:var(--r-m);
+  padding:1.1rem .8rem;
+  text-align:center;
+  border:1px solid var(--grey-light);
+  transition:transform .3s,box-shadow .3s;
+}
+.ctr:nth-child(2){transform:translateY(-6px);box-shadow:var(--e2)}
+.ctr:nth-child(4){transform:translateY(-6px);box-shadow:var(--e2)}
+.ctr:hover{transform:translateY(-10px)!important;box-shadow:var(--e3)!important}
+.ctr-n{font-family:var(--fh);font-size:2rem;font-weight:900;color:var(--orange);line-height:1}
+.ctr-l{font-family:var(--fh);font-size:.65rem;font-weight:600;color:var(--grey);text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem}
+
+/* Image colonne droite — overlap multiple */
+.about-vis{position:relative}
+.about-vis .av-plate{
+  position:absolute;top:30px;right:-15px;
+  width:92%;height:92%;
+  background:linear-gradient(135deg,#b8b0a5,#d4cec5);
+  border-radius:var(--r-xl);
+  transform:rotate(2deg);z-index:0;
+}
+/* Grain zinc sur la plaque */
+.about-vis .av-plate::after{
+  content:'';position:absolute;inset:0;border-radius:var(--r-xl);
+  opacity:.25;
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23z)' opacity='.4'/%3E%3C/svg%3E");
+}
+.about-vis .av-main{
+  position:relative;z-index:1;
+  width:100%;height:460px;
+  border-radius:var(--r-xl);
+  box-shadow:var(--e3);
+}
+.about-vis .av-small{
+  position:absolute;bottom:-25px;left:-20px;z-index:2;
+  width:165px;height:165px;
+  border-radius:var(--r-l);
+  border:5px solid var(--cream);
+  box-shadow:var(--e3);
+}
+
+/* ==============================================================
+   EXPERTISE — Full-bleed images + panneaux texte en overlap
+   ============================================================== */
+.expertise{
+  padding:clamp(5rem,10vw,8rem) 0;
+  background:var(--white);
+}
+.exp-section{
+  position:relative;
+  min-height:500px;
+  display:flex;align-items:center;
+  margin-bottom:clamp(3rem,6vw,5rem);
+}
+/* Image pleine largeur d'un côté (60%) */
+.exp-img{
+  position:absolute;top:0;bottom:0;width:55%;
+}
+.exp-section:nth-child(odd) .exp-img{left:0}
+.exp-section:nth-child(even) .exp-img{right:0}
+.exp-img img{width:100%;height:100%;border-radius:0}
+/* Arrondir les bords intérieurs seulement */
+.exp-section:nth-child(odd) .exp-img img{border-top-right-radius:var(--r-xl);border-bottom-right-radius:var(--r-xl)}
+.exp-section:nth-child(even) .exp-img img{border-top-left-radius:var(--r-xl);border-bottom-left-radius:var(--r-xl)}
+
+/* Panneau texte en overlap (en face, décalé par-dessus l'image) */
+.exp-panel{
+  position:relative;z-index:2;
+  background:var(--white);
+  border-radius:var(--r-xl);
+  padding:clamp(2rem,4vw,3rem);
+  box-shadow:var(--e4);
+  max-width:560px;
+  width:90%;
+}
+.exp-section:nth-child(odd) .exp-panel{margin-left:auto;margin-right:clamp(1.2rem,4vw,3rem)}
+.exp-section:nth-child(even) .exp-panel{margin-right:auto;margin-left:clamp(1.2rem,4vw,3rem)}
+
+.exp-panel h3{
+  font-family:var(--fh);font-size:clamp(1.3rem,2.5vw,1.8rem);
+  font-weight:700;line-height:1.15;color:var(--dark);margin-bottom:1rem;
+}
+.exp-panel h3 em{font-style:italic;color:var(--orange)}
+.exp-panel p{font-size:.9rem;color:var(--grey);line-height:1.8;margin-bottom:.7rem}
+.exp-panel p strong{color:var(--dark);font-weight:600}
+.exp-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--fh);font-weight:700;font-size:.82rem;
+  color:var(--orange);
+  padding:.55rem 1.3rem;border:2px solid var(--orange);
+  border-radius:var(--r-pill);margin-top:.5rem;
+  transition:all .3s;
+}
+.exp-btn:hover{background:var(--orange);color:var(--white);transform:translateY(-2px);box-shadow:var(--e2)}
+.exp-btn svg{width:14px;height:14px;fill:currentColor;transition:transform .3s}
+.exp-btn:hover svg{transform:translateX(3px)}
+
+/* ==============================================================
+   GALERIE — Photos horizontales défilantes (horizontal scroll)
+   ============================================================== */
+.gallery{
+  padding:clamp(5rem,10vw,8rem) clamp(1.2rem,4vw,3rem);
+  background:var(--cream);
+}
+.gallery-head,.masonry{max-width:1320px;margin-left:auto;margin-right:auto}
+.gallery-head{
+  max-width:1320px;margin:0 auto 2.5rem;
+  padding-right:clamp(1.2rem,4vw,3rem);
+}
+.gallery-head .stag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-family:var(--fh);font-size:.72rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--orange);
+  margin-bottom:1rem;
+}
+.gallery-head .stag::before{content:'';width:8px;height:8px;background:var(--orange);border-radius:50%}
+.gallery-head h2{
+  font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;line-height:1.1;color:var(--dark);
+}
+.gallery-head h2 em{font-style:italic;color:var(--orange);font-weight:700}
+
+.masonry{
+  columns:3;
+  column-gap:1.2rem;
+  margin-top:2.5rem;
+}
+.masonry-item{
+  break-inside:avoid;
+  margin-bottom:1.2rem;
+  border-radius:var(--r-l);
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),box-shadow .5s;
+  box-shadow:var(--e2);
+}
+.masonry-item:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--e4);
+  z-index:2;
+}
+.masonry-item img{
+  width:100%;display:block;
+  border-radius:var(--r-l);
+  transition:transform .6s;
+}
+.masonry-item:hover img{transform:scale(1.04)}
+/* Hauteurs variées pour l'effet masonry */
+.masonry-item:nth-child(1) img{height:320px}
+.masonry-item:nth-child(2) img{height:220px}
+.masonry-item:nth-child(3) img{height:280px}
+.masonry-item:nth-child(4) img{height:240px}
+.masonry-item:nth-child(5) img{height:300px}
+
+/* ==============================================================
+   AVANTAGES — Section sombre, grandes icônes + texte horizontal
+   ============================================================== */
+.advantages{
+  padding:clamp(5rem,10vw,8rem) clamp(1.2rem,4vw,3rem);
+  background:var(--dark);color:var(--white);
+  position:relative;overflow:hidden;
+}
+.advantages::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23z)' opacity='.4'/%3E%3C/svg%3E");
+}
+.advantages>*{position:relative;z-index:1}
+.adv-inner{max-width:1320px;margin:0 auto}
+.adv-inner .stag{color:var(--peach)}
+.adv-inner .stag::before{background:var(--peach)}
+.adv-inner h2{
+  font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;line-height:1.1;color:var(--white);margin-bottom:3rem;
+}
+.adv-inner h2 em{font-style:italic;color:var(--peach);font-weight:700}
+
+/* Chaque avantage = bande horizontale avec gros numéro + texte */
+.adv-row{
+  display:flex;align-items:center;gap:2rem;
+  padding:1.5rem 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.adv-row:first-of-type{border-top:1px solid rgba(255,255,255,.06)}
+.adv-num{
+  font-family:var(--fh);font-size:3rem;font-weight:900;
+  color:var(--orange);opacity:.4;
+  min-width:70px;text-align:center;flex-shrink:0;
+  transition:opacity .3s,transform .3s;
+}
+.adv-row:hover .adv-num{opacity:1;transform:scale(1.1)}
+.adv-ico{
+  width:48px;height:48px;flex-shrink:0;
+  background:rgba(255,255,255,.06);
+  border-radius:var(--r-m);
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.08);
+  transition:background .3s,border-color .3s;
+}
+.adv-row:hover .adv-ico{background:var(--orange);border-color:var(--orange)}
+.adv-ico svg{width:22px;height:22px;fill:var(--white)}
+.adv-txt h4{font-family:var(--fh);font-size:1rem;font-weight:700;margin-bottom:.15rem}
+.adv-txt p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.5}
+
+/* ==============================================================
+   CTA
+   ============================================================== */
+.cta-section{padding:clamp(4rem,8vw,6rem) clamp(1.2rem,4vw,3rem);background:var(--cream)}
+.cta-card{
+  max-width:850px;margin:0 auto;
+  background:linear-gradient(135deg,var(--orange),var(--orange-hot));
+  border-radius:var(--r-xl);padding:clamp(2.5rem,5vw,4rem);
+  text-align:center;box-shadow:var(--e4);position:relative;overflow:hidden;
+}
+.cta-card::before{
+  content:'';position:absolute;inset:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='z'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23z)' opacity='.5'/%3E%3C/svg%3E");
+}
+.cta-card>*{position:relative;z-index:1}
+.cta-card h2{font-family:var(--fh);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:var(--white);margin-bottom:.7rem}
+.cta-card p{font-size:1rem;color:rgba(255,255,255,.85);margin-bottom:2rem}
+.cta-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn-w{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--fh);font-weight:700;font-size:.9rem;
+  background:var(--white);color:var(--orange);
+  padding:.85rem 2rem;border-radius:var(--r-pill);border:none;cursor:pointer;
+  box-shadow:var(--e2);transition:transform .3s,box-shadow .3s;
+}
+.btn-w:hover{transform:translateY(-3px);box-shadow:var(--e3)}
+.btn-wo{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--fh);font-weight:600;font-size:.9rem;
+  background:transparent;color:var(--white);
+  padding:.85rem 2rem;border-radius:var(--r-pill);
+  border:2px solid rgba(255,255,255,.4);cursor:pointer;
+  transition:transform .3s,border-color .3s,background .3s;
+}
+.btn-wo:hover{transform:translateY(-3px);border-color:var(--white);background:rgba(255,255,255,.1)}
+
+/* ==============================================================
+   FOOTER
+   ============================================================== */
+.footer{background:var(--dark);color:rgba(255,255,255,.6);padding:clamp(3rem,6vw,5rem) clamp(1.2rem,4vw,3rem) 0}
+.footer-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.footer-brand img{height:60px;border-radius:0;margin-bottom:1rem;width:auto}
+.footer-brand p{font-size:.85rem;line-height:1.7;max-width:280px}
+.footer-brand .ft-tag{font-style:italic;color:var(--peach);margin-top:.7rem;font-size:.8rem}
+.footer h4{font-family:var(--fh);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--white);margin-bottom:1rem}
+.footer-links a{display:block;font-size:.82rem;margin-bottom:.5rem;transition:color .2s,padding-left .2s}
+.footer-links a:hover{color:var(--orange);padding-left:4px}
+.ft-c{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;margin-bottom:.6rem}
+.ft-c svg{width:14px;height:14px;fill:var(--orange);flex-shrink:0;margin-top:3px}
+.footer-bottom{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 0;font-size:.72rem;flex-wrap:wrap;gap:.5rem}
+.footer-bottom a:hover{color:var(--orange)}
+.ft-legal{display:flex;gap:1.5rem}
+
+/* ==============================================================
+   SCROLL REVEALS
+   ============================================================== */
+.rv{opacity:0;transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.rv-up{transform:translateY(50px)}
+.rv-left{transform:translateX(-60px)}
+.rv-right{transform:translateX(60px)}
+.rv-scale{transform:scale(.85)}
+.rv.vis{opacity:1;transform:translateY(0) translateX(0) scale(1)}
+.d1{transition-delay:.06s}.d2{transition-delay:.14s}.d3{transition-delay:.24s}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}.marquee-track{animation:none}
+}
+
+/* ==============================================================
+   RESPONSIVE
+   ============================================================== */
+@media(max-width:1024px){
+  .services-inner{grid-template-columns:1fr}
+  .services-visual{display:none}
+  .services-list{padding-right:0}
+
+  .exp-section{min-height:auto;flex-direction:column}
+  .exp-img{position:relative;width:100%;height:300px}
+  .exp-img img{border-radius:var(--r-l)!important}
+  .exp-panel{margin:0 auto!important;transform:translateY(-40px);max-width:100%;width:calc(100% - 2rem)}
+
+  .about-layout{grid-template-columns:1fr}
+  .about-vis{order:-1;max-width:480px;margin:0 auto 2rem}
+  .about-vis .av-small{left:auto;right:-10px;bottom:-15px;width:130px;height:130px}
+  .about-big-num{font-size:8rem;right:0}
+}
+
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem}
+  .hf-stat{display:none}
+  .hero-sticker{width:80px;height:80px;top:80px;left:.5rem}
+  .hero-sticker .s2{font-size:1.5rem}
+  .hf-guarantee{bottom:1.5rem;right:1rem;padding:.7rem 1rem}
+
+  .adv-row{gap:1rem;flex-wrap:wrap}
+  .adv-num{font-size:2rem;min-width:50px}
+
+  .masonry{columns:2}
+
+  .footer-grid{grid-template-columns:1fr;text-align:center}
+  .footer-brand p{margin:0 auto}
+  .ft-c{justify-content:center}
+  .footer-bottom{justify-content:center;text-align:center}
+  .ft-legal{justify-content:center}
+}
+
+@media(max-width:480px){
+  .masonry{columns:1}
+  .hero-btns{flex-direction:column}
+  .hero-btns a{width:100%;justify-content:center;text-align:center}
+  .counters{flex-direction:column}
+  .ctr{min-width:auto}
+  .cta-btns{flex-direction:column}
+  .cta-btns a{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><img src="logoTipTop.webp" alt="Tip Top Home" width="180" height="42"></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">Entreprise</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="tel:0678889870" class="nav-cta">06 78 88 98 70</a>
+    </div>
+    <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#services" onclick="closeM()">Services</a>
+  <a href="#about" onclick="closeM()">Entreprise</a>
+  <a href="#expertise" onclick="closeM()">Expertise</a>
+  <a href="#realisations" onclick="closeM()">Réalisations</a>
+  <a href="tel:0678889870" onclick="closeM()">06 78 88 98 70</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <!-- Image plein écran en fond -->
+  <div class="hero-bg">
+    <img src="https://le-de.cdn-website.com/md/slip/dms3rep/multi/opt/40069-1920w.jpg" alt="Travaux de toiture Tip Top Home" width="1920" height="1080">
+  </div>
+
+  <!-- Sticker rotatif -->
+  <div class="hero-sticker">
+    <span class="s1">Depuis</span>
+    <span class="s2">15+</span>
+    <span class="s3">ans</span>
+  </div>
+
+  <!-- Card stat flottante (élévation haute) -->
+  <div class="hero-float hf-stat">
+    <div class="sn">24/7</div>
+    <div class="sl">Dépannage<br>d'urgence</div>
+  </div>
+
+  <!-- Card garantie flottante (élévation max) -->
+  <div class="hero-float hf-guarantee">
+    <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+    <div class="txt">Garantie décennale<small>Vos travaux 100% protégés</small></div>
+  </div>
+
+  <!-- Texte hero -->
+  <div class="hero-content">
+    <div class="hero-tag">Couvreur-zingueur à Metz</div>
+    <h1>Votre toiture entre les mains d'<em>experts</em></h1>
+    <p class="hero-desc">Couverture, zinguerie, étanchéité — Tip Top Home intervient sur tous types de toitures en Moselle avec des matériaux de qualité et un savoir-faire de plus de 15 ans.</p>
+    <div class="hero-btns">
+      <a href="tel:0678889870" class="btn-hero">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.2 2.2z"/></svg>
+        Demandez votre devis !
+      </a>
+      <a href="#services" class="btn-ghost2">Découvrir nos services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES — Liste interactive ==================== -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-list">
+      <div class="stag rv rv-up">Nos services</div>
+      <h2 class="rv rv-up">Tous vos travaux gérés par nos <em>couvreurs</em></h2>
+
+      <div class="srv-item rv rv-up d1" data-img="0">
+        <div>
+          <h3>Couverture</h3>
+          <p class="srv-sub">Création, rénovation, nettoyage et démoussage, dépannage toiture, pose fenêtre de toit.</p>
+        </div>
+        <div class="srv-arrow"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
+      </div>
+      <div class="srv-item rv rv-up d2" data-img="1">
+        <div>
+          <h3>Zinguerie</h3>
+          <p class="srv-sub">Rénovation zinguerie, gouttières, bardage. Éléments métalliques essentiels de votre toiture.</p>
+        </div>
+        <div class="srv-arrow"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
+      </div>
+      <div class="srv-item rv rv-up d3" data-img="2">
+        <div>
+          <h3>Étanchéité</h3>
+          <p class="srv-sub">Techniques avancées pour une protection optimale. Prévention des fuites et infiltrations.</p>
+        </div>
+        <div class="srv-arrow"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
+      </div>
+    </div>
+
+    <div class="services-visual">
+      <div class="srv-img active"><img src="https://le-de.cdn-website.com/md/slip/dms3rep/multi/opt/35920-458w.jpg" alt="Toiture" width="458" height="480"><span class="srv-img-label">Couverture</span></div>
+      <div class="srv-img"><img src="https://le-de.cdn-website.com/md/slip/dms3rep/multi/opt/40372-458w.jpg" alt="Zinguerie" width="458" height="480"><span class="srv-img-label">Zinguerie</span></div>
+      <div class="srv-img"><img src="https://le-de.cdn-website.com/md/pexels/dms3rep/multi/opt/pexels-photo-4194857-458w.jpeg" alt="Étanchéité" width="458" height="480"><span class="srv-img-label">Étanchéité</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MARQUEE ==================== -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Couverture</span><span class="md">◆</span><span>Zinguerie</span><span class="md">◆</span><span>Étanchéité</span><span class="md">◆</span><span>Dépannage 24/7</span><span class="md">◆</span><span>Devis gratuit</span><span class="md">◆</span><span>Garantie décennale</span><span class="md">◆</span><span>Metz &amp; Moselle</span><span class="md">◆</span><span>Ardoise &amp; Tuile</span><span class="md">◆</span><span>Gouttières</span><span class="md">◆</span><span>Bardage</span><span class="md">◆</span>
+    <span>Couverture</span><span class="md">◆</span><span>Zinguerie</span><span class="md">◆</span><span>Étanchéité</span><span class="md">◆</span><span>Dépannage 24/7</span><span class="md">◆</span><span>Devis gratuit</span><span class="md">◆</span><span>Garantie décennale</span><span class="md">◆</span><span>Metz &amp; Moselle</span><span class="md">◆</span><span>Ardoise &amp; Tuile</span><span class="md">◆</span><span>Gouttières</span><span class="md">◆</span><span>Bardage</span><span class="md">◆</span>
+  </div>
+</div>
+
+<!-- ==================== À PROPOS ==================== -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-big-num">15</div>
+    <div class="about-layout">
+      <div class="about-text">
+        <div class="stag rv rv-up">Notre entreprise</div>
+        <h2 class="rv rv-up">Confiez votre toiture à une entreprise <em>compétente</em></h2>
+        <p class="rv rv-up">Tip Top Home est une entreprise de couverture, de rénovation et de zinguerie basée à Metz depuis plus de 15 ans. Nous intervenons sur tous types de toitures et de combles, avec des matériaux de qualité et un travail soigné.</p>
+        <p class="rv rv-up">Nos <strong>couvreurs et zingueurs professionnels</strong> vous proposent des services personnalisés, adaptés à vos besoins et à votre budget. Devis gratuit et sans engagement, garantie de satisfaction.</p>
+        <p class="rv rv-up">Besoin d'un nettoyage à Metz ou d'une restauration de toiture à Pont-à-Mousson ou Thionville ? Contactez-nous pour bénéficier de notre expertise et de notre savoir-faire.</p>
+        <div class="counters rv rv-up">
+          <div class="ctr"><div class="ctr-n" data-target="15">0</div><div class="ctr-l">Ans d'expérience</div></div>
+          <div class="ctr"><div class="ctr-n" data-target="24" data-suffix="h">0</div><div class="ctr-l">Disponibilité</div></div>
+          <div class="ctr"><div class="ctr-n" data-target="100" data-suffix="%">0</div><div class="ctr-l">Satisfaction</div></div>
+          <div class="ctr"><div class="ctr-n" data-target="7" data-suffix="j/7">0</div><div class="ctr-l">Urgence</div></div>
+        </div>
+      </div>
+      <div class="about-vis rv rv-right">
+        <div class="av-plate"></div>
+        <img class="av-main" src="https://de.cdn-website.com/md/slip/dms3rep/multi/39633.jpg" alt="Réalisation Tip Top Home" width="500" height="460">
+        <img class="av-small" src="https://de.cdn-website.com/7b248572e6fd4b45978dc39ee513361f/dms3rep/multi/114EC025_D671_4828_A1F5_D3376E24F490.png" alt="Détail toiture" width="165" height="165">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXPERTISE — Full-bleed + panneaux overlap ==================== -->
+<section class="expertise" id="expertise">
+  <div class="exp-section">
+    <div class="exp-img rv rv-left"><img src="https://de.cdn-website.com/7b248572e6fd4b45978dc39ee513361f/dms3rep/multi/65E26169_EE5C_4795_A3B6_0133356BDF1A.jpeg" alt="Zinguerie Tip Top Home" width="800" height="500"></div>
+    <div class="exp-panel rv rv-right">
+      <h3>Installation et entretien de <em>zinguerie</em> à Metz</h3>
+      <p>Les couvreurs-zingueurs de Tip Top Home se distinguent par leur expertise dans l'installation et l'entretien des éléments métalliques essentiels de votre toiture.</p>
+      <p>Les <strong>gouttières, les chéneaux et les noues</strong> garantissent une évacuation efficace des eaux pluviales, prévenant les infiltrations qui compromettraient l'intégrité de votre couverture.</p>
+      <p>Notre équipe fournit des solutions sur mesure, répondant aux besoins spécifiques de chaque projet à Metz.</p>
+      <a href="#contact" class="exp-btn">Confiez-nous votre projet <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+    </div>
+  </div>
+  <div class="exp-section">
+    <div class="exp-img rv rv-right"><img src="https://de.cdn-website.com/md/slip/dms3rep/multi/39073.jpg" alt="Étanchéité toiture" width="800" height="500"></div>
+    <div class="exp-panel rv rv-left">
+      <h3>Service d'<em>étanchéité</em> sur mesure</h3>
+      <p>Lorsque votre toit montre des signes de faiblesse, l'étanchéité devient une priorité. Nous mettons en œuvre des techniques avancées pour assurer une <strong>protection optimale de votre toiture</strong>.</p>
+      <p>L'importance d'une étanchéité impeccable évite les dommages structurels et les problèmes d'humidité qui peuvent affecter l'intérieur de votre domicile.</p>
+      <p>L'<strong>entretien régulier et le nettoyage</strong> prolongent la durée de vie de votre couverture tout en renforçant son isolation thermique.</p>
+      <a href="#contact" class="exp-btn">Faites durer votre toiture <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALERIE — Scroll horizontal ==================== -->
+<section class="gallery" id="realisations">
+  <div class="gallery-head">
+    <div class="stag rv rv-up">Nos réalisations</div>
+    <h2 class="rv rv-up">Tout notre <em>savoir-faire</em> en images</h2>
+  </div>
+  <div class="masonry">
+    <div class="masonry-item rv rv-scale d1"><img src="https://de.cdn-website.com/md/slip/dms3rep/multi/39633.jpg" alt="Réalisation toiture" width="400" height="320"></div>
+    <div class="masonry-item rv rv-scale d2"><img src="https://de.cdn-website.com/7b248572e6fd4b45978dc39ee513361f/dms3rep/multi/114EC025_D671_4828_A1F5_D3376E24F490.png" alt="Couverture réalisée" width="400" height="220"></div>
+    <div class="masonry-item rv rv-scale d3"><img src="https://de.cdn-website.com/7b248572e6fd4b45978dc39ee513361f/dms3rep/multi/65E26169_EE5C_4795_A3B6_0133356BDF1A.jpeg" alt="Travaux zinguerie" width="400" height="280"></div>
+    <div class="masonry-item rv rv-scale d1"><img src="https://de.cdn-website.com/md/slip/dms3rep/multi/39073.jpg" alt="Étanchéité toiture" width="400" height="240"></div>
+    <div class="masonry-item rv rv-scale d2"><img src="https://de.cdn-website.com/7b248572e6fd4b45978dc39ee513361f/dms3rep/multi/FB241DEA_C799_4ED9_9A3C_ADB1A452A120-ad077281.png" alt="Toiture finalisée" width="400" height="300"></div>
+  </div>
+</section>
+
+<!-- ==================== AVANTAGES ==================== -->
+<section class="advantages" id="contact">
+  <div class="adv-inner">
+    <div class="stag rv rv-up">Pourquoi nous choisir</div>
+    <h2 class="rv rv-up">Nos couvreurs au service de vos <em>projets</em></h2>
+    <div class="adv-row rv rv-up d1">
+      <div class="adv-num">01</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+      <div class="adv-txt"><h4>Dépannage d'urgence</h4><p>Intervention rapide 7j/7 et 24h/24 pour tous vos problèmes de toiture urgents.</p></div>
+    </div>
+    <div class="adv-row rv rv-up d2">
+      <div class="adv-num">02</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+      <div class="adv-txt"><h4>Garantie décennale</h4><p>Tous nos travaux couverts par une garantie décennale pour votre tranquillité totale.</p></div>
+    </div>
+    <div class="adv-row rv rv-up d3">
+      <div class="adv-num">03</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+      <div class="adv-txt"><h4>Devis gratuit &amp; sur-mesure</h4><p>Projets personnalisés avec devis gratuit et sans engagement, adaptés à votre budget.</p></div>
+    </div>
+    <div class="adv-row rv rv-up">
+      <div class="adv-num">04</div>
+      <div class="adv-ico"><svg viewBox="0 0 24 24"><path d="M12 6c1.11 0 2-.9 2-2 0-.38-.1-.73-.29-1.03L12 0l-1.71 2.97c-.19.3-.29.65-.29 1.03 0 1.1.9 2 2 2zm4.6 9.99l-1.07-1.07-1.08 1.07c-1.3 1.3-3.58 1.31-4.89 0l-1.07-1.07-1.09 1.07C6.1 17.29 4.58 17.6 3.3 17c-.57-.27-1.02-.68-1.33-1.17C1.49 14.99 1.77 13.9 2.43 13.15l.01-.01 4.09-4.09C7.18 8.4 8.04 8 9 8h6c.96 0 1.83.4 2.47 1.05l4.09 4.09c.66.75.94 1.84.46 2.68-.31.49-.76.9-1.33 1.17-1.28.6-2.8.29-4.09-1z"/></svg></div>
+      <div class="adv-txt"><h4>Tous travaux de toiture</h4><p>Ardoise, tuile, métal — nos professionnels adaptent chaque toit à vos besoins uniques.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta-section">
+  <div class="cta-card rv rv-scale">
+    <h2>Besoin d'un expert en toiture ?</h2>
+    <p>Devis gratuit et sans engagement — contactez-nous dès maintenant.</p>
+    <div class="cta-btns">
+      <a href="tel:0678889870" class="btn-w">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.2 2.2z"/></svg>
+        06 78 88 98 70
+      </a>
+      <a href="mailto:tth545788@gmail.com" class="btn-wo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Contactez un expert
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logoTipTop.webp" alt="Tip Top Home" width="180" height="44">
+      <p>Tip Top Home est une entreprise de couverture, de rénovation et de zinguerie basée à Metz depuis plus de 15 ans.</p>
+      <p class="ft-tag">L'énergie est notre avenir, économisons-la !</p>
+    </div>
+    <div><h4>Services</h4><div class="footer-links"><a href="#">Création et pose</a><a href="#">Rénovation de toiture</a><a href="#">Nettoyage et démoussage</a><a href="#">Dépannage toiture</a><a href="#">Pose fenêtre de toit</a></div></div>
+    <div><h4>Zinguerie</h4><div class="footer-links"><a href="#">Rénovation zinguerie</a><a href="#">Gouttières</a><a href="#">Bardage</a><a href="#">Étanchéité</a></div></div>
+    <div>
+      <h4>Contact</h4>
+      <div class="ft-c"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>28 Avenue Foch<br>57000 Metz</span></div>
+      <div class="ft-c"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.2 2.2z"/></svg><a href="tel:0678889870">06 78 88 98 70</a></div>
+      <div class="ft-c"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:tth545788@gmail.com">tth545788@gmail.com</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2024 TIP TOP HOME SAS — Tous droits réservés</span>
+    <div class="ft-legal"><a href="#">Mentions légales</a><a href="#">Vie privée</a><a href="#">Cookies</a></div>
+  </div>
+</footer>
+
+<!-- ==================== JS ==================== -->
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>50)},{passive:true});
+
+// Hamburger
+const ham=document.getElementById('ham'),mob=document.getElementById('mobMenu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('active');
+  mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+function closeM(){ham.classList.remove('active');mob.classList.remove('open');document.body.style.overflow=''}
+
+// Services hover → image change
+const srvItems=document.querySelectorAll('.srv-item');
+const srvImgs=document.querySelectorAll('.srv-img');
+srvItems.forEach(item=>{
+  item.addEventListener('mouseenter',()=>{
+    const idx=item.dataset.img;
+    srvImgs.forEach(img=>img.classList.remove('active'));
+    if(srvImgs[idx]) srvImgs[idx].classList.add('active');
+  });
+});
+
+// Scroll reveals
+const rvObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rvObs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+
+// Counters
+let ctrDone=false;
+const ctrBox=document.querySelector('.counters');
+if(ctrBox){
+  new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting&&!ctrDone){
+      ctrDone=true;
+      document.querySelectorAll('.ctr-n').forEach(el=>{
+        const t=+el.dataset.target,s=el.dataset.suffix||'',st=performance.now(),d=1500;
+        (function go(now){
+          const p=Math.min((now-st)/d,1),ease=1-Math.pow(1-p,3);
+          el.textContent=Math.round(ease*t)+(p>=1?s:'');
+          if(p<1)requestAnimationFrame(go);
+        })(st);
+      });
+    }
+  },{threshold:.3}).observe(ctrBox);
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}});
+});
+</script>
+</body>
+</html>
